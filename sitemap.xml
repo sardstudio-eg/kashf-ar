@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kashf.surge.sh/index.html</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
-  <url><loc>https://kashf.surge.sh/app.html</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/index.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/lil-makatib.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/convert-bank-statement-to-excel.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/banque-misr-statement-to-excel.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/alrajhi-statement-to-excel.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/arabic-invoice-to-journal-entry.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/receipt-photo-data-extraction.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/bank-reconciliation.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/ar/statement-to-ledger-matching.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/en/index.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/en/app.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/en/convert-bank-statement-to-excel.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/en/bank-reconciliation.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kashf.surge.sh/en/statement-to-ledger-matching.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/app.html</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/alrajhi-statement-to-excel.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/arabic-invoice-to-journal-entry.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/bank-reconciliation.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/banque-misr-statement-to-excel.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/convert-bank-statement-to-excel.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/index.html</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/lil-makatib.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/receipt-photo-data-extraction.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/ar/statement-to-ledger-matching.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/en/app.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/en/bank-reconciliation.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/en/convert-bank-statement-to-excel.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/en/index.html</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/en/statement-to-ledger-matching.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sardstudio-eg.github.io/kashf-ar/index.html</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
 </urlset>
