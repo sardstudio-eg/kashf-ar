@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطابقة كشف الحساب مع الدفتر: الترتيب والحالات الخاصة</title>
+<meta name="description" content="إزاي تطابق كشف البنك مع دفتر الحركات: المبلغ والاتجاه أولًا، ثم هامش التاريخ، ثم البيان. مع جدول للحالات اللي محتاجة مراجعة يدوية.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="statement-to-ledger-matching.html">
+<link rel="alternate" hreflang="ar" href="statement-to-ledger-matching.html"><link rel="alternate" hreflang="en" href="../en/statement-to-ledger-matching.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="مطابقة كشف الحساب مع الدفتر: الترتيب والحالات الخاصة">
+<meta property="og:description" content="إزاي تطابق كشف البنك مع دفتر الحركات: المبلغ والاتجاه أولًا، ثم هامش التاريخ، ثم البيان. مع جدول للحالات اللي محتاجة مراجعة يدوية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d6f63'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3Eك%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">ك</span><span>كشف</span></a>
+    <nav class="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../app.html">الأداة</a>
+      <a href="../en/convert-bank-statement-to-excel.html">المقالات</a>
+      <a class="btn-lang" href="../en/statement-to-ledger-matching.html">English</a>
+      <a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener" style="font-weight:700">النسخة المحلية — 19 دولار</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="article">
+<h1>مطابقة كشف الحساب مع الدفتر</h1>
+
+<p class="meta">آخر تحديث: ديسمبر ٢٠٢٦ · ٥ دقائق قراءة</p>
+<p>مطابقة كشف الحساب مع الدفتر معناها إنك تلاقي لكل حركة في الكشف ما يقابلها في دفترك، وكل حركة في الدفتر ما يقابلها في الكشف. اللي يفضل في الآخر هو قائمة شغل: إما حركة نسيتها، أو حركة البنك لسه ما وصلتش.</p>
+
+<h2>الترتيب الصح للمطابقة</h2>
+<ol>
+<li><strong>المبلغ (والاتجاه):</strong> أقوى مفتاح. لازم المبلغ متساوي في القيمة وفي الإشارة.</li>
+<li><strong>التاريخ:</strong> استخدم هامش أيام (٢–٥ أيام) لأن البنك أحيانًا بيسجّل الحركة بيوم مختلف عن يوم التسجيل.</li>
+<li><strong>البيان:</strong> للمطابقة الضعيفة فقط: لو المبلغ والتاريخ مطابقين، البيان مش مهم. لو التاريخ بعيد، البيان بيساعدك تأكد إنها نفس الحركة.</li>
+</ol>
+
+<h2>الحالات اللي محتاجة نظر</h2>
+<table class="plain">
+<tr><th>الحالة</th><th>المعالجة</th></tr>
+<tr><td>مبلغ واحد في الكشف مقابل فاتورتين في الدفتر</td><td>مطابقة يدوية: اجمع الفاتورتين وسجّل المرجع.</td></tr>
+<tr><td>نفس المبلغ أكثر من مرة في نفس اليوم</td><td>رتب بالأقدم أولًا، وراجع البيان للتأكيد.</td></tr>
+<tr><td>حركة في الكشف مش في الدفتر</td><td>عمولة بنكية أو حركة مباشرة — سجّلها في الدفتر.</td></tr>
+<tr><td>حركة في الدفتر مش في الكشف</td><td>شيك معلّق أو إيداع في الطريق أو خطأ إدخال.</td></tr>
+<tr><td>فرق بسيط (هللة)</td><td>فروق تقريب أو رسوم صرف — اعملها بند تسوية.</td></tr>
+</table>
+
+<div class="cta-box"><p>مع «كشف» بترفع الكشف والدفتر، والأداة تطابق بالمبلغ والتاريخ وتطلع لك ملف فيه: الحركات المطابقة، اللي في الدفتر بس، واللي في الكشف بس.</p><p><a class="btn" href="../app.html">طابِق ملفينك الآن</a></p></div>
+
+<h2>إيه اللي يخلي المطابقة صحيحة</h2>
+<ul>
+<li><strong>وحّد الاتجاه:</strong> خلي المدين سالب والدائن موجب في الملفين قبل المطابقة، وإلا هتطابق حركة داخلة بحركة خارجة.</li>
+<li><strong>متطابقش بالبيان بس:</strong> نفس اسم المورد بيتكرر عشرات المرات.</li>
+<li><strong>خلي كل مطابقة قابلة للمراجعة:</strong> سجّل فرق الأيام ونسبة تشابه الوصف لكل صف مطابق، عشان تراجع بسرعة.</li>
+<li><strong>اطبع تقرير:</strong> قائمة غير المطابق هي اللي بتتسلم للمحاسب أو المدير المالي.</li>
+</ul>
+
+<h2>أسئلة متكررة</h2>
+<h3>أطابق بالمبلغ بس لو الناريخ مختلف خالص؟</h3><p>ممكن، بس خليها استثناء وراجعها يدويًا. الأداة بتخليك تفتح الخيار ده لوحدك وبتعلّم الصفوف اللي اتطابقت كده.</p>
+<h3>إيه الفرق بين المطابقة والتسوية؟</h3><p>المطابقة هي مقارنة الحركات صف بصف. التسوية هي النتيجة النهائية: تفسير الفرق بين رصيد البنك ورصيد الدفتر وإثباته.</p>
+<h3>ينفع أطابق كشوف أكتر من حساب في نفس الوقت؟</h3><p>النسخة الحالية بتشتغل على كشف واحد مع دفتر واحد في كل مرة، عشان كل حساب ليه رصيد افتتاحي مستقل.</p>
+
+</article>
+</main>
+<footer class="site-foot"><div class="wrap"><span>كشف — أداة تحويل كشوف الحسابات العربية. الملفات بتتعالج داخل متصفحك فقط.</span><span><a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener">النسخة المحلية — 19 دولار</a></span></div></footer>
+</body>
+</html>

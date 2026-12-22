@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashf — from bank statement to a clean Excel table in a minute</title>
+<meta name="description" content="A free tool that turns an Arabic bank statement (PDF or Excel) into a clean Excel table with date, description, debit, credit and balance, and matches it against your ledger. Everything runs in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="index.html">
+<link rel="alternate" hreflang="ar" href="../index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kashf — from bank statement to a clean Excel table">
+<meta property="og:description" content="Statement to Excel, plus ledger matching. All in your browser, nothing uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d6f63'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">K</span><span>Kashf</span></a>
+    <nav class="nav">
+      <a href="app.html">Tool</a>
+      <a href="convert-bank-statement-to-excel.html">To Excel</a>
+      <a href="bank-reconciliation.html">Reconciliation</a>
+      <a href="statement-to-ledger-matching.html">Ledger matching</a>
+      <a class="btn-lang" href="../index.html">العربية</a>
+      <a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener" style="font-weight:700">Local edition — $19</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>From bank statement to a clean Excel table, in a minute</h1>
+    <p class="lead">Drop a statement (digital PDF, Excel or CSV). Kashf reads the columns and normalises them into one shape: date, description, debit, credit, balance — then exports a real Excel file with numeric cells. If you have a ledger, it matches the two and shows what is unmatched on both sides.</p>
+    <div class="badges">
+      <span class="badge">Your file is never uploaded</span>
+      <span class="badge grey">Al Rajhi · SNB · Emirates NBD</span>
+      <span class="badge grey">No sign-up · Free</span>
+    </div>
+    <div class="actions" style="margin-top:1.4rem">
+      <a class="btn" href="app.html" style="font-size:1.02rem;padding:.8rem 1.4rem">Open the tool</a>
+      <a class="btn ghost" href="app.html">Try a demo statement</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid3">
+      <div class="card">
+        <h3>Your data stays with you</h3>
+        <p class="small muted">Parsing, conversion and matching run in the browser. No upload, no storage, no account. Once the page has loaded you can even switch the network off and keep working.</p>
+      </div>
+      <div class="card">
+        <h3>Columns, not guesses</h3>
+        <p class="small muted">Columns are found from where the numbers actually sit, not from whitespace. Arabic, English or bilingual headers. If your bank differs, the column fixer takes one click.</p>
+      </div>
+      <div class="card">
+        <h3>Balance checked before you use it</h3>
+        <p class="small muted">Opening balance plus credits minus debits is compared with the closing balance on the statement, and every row's balance is checked against the previous one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Drop the file</strong> — digital PDF from online banking, or XLSX/XLS/CSV.</li>
+      <li><strong>Check the table</strong> — every transaction with date, description, debit, credit and balance. Lines it could not read are listed, never silently dropped.</li>
+      <li><strong>Download Excel</strong> — the normalised statement, plus the matching result if you ran one.</li>
+    </ol>
+    <p class="small muted">Scanned statements are refused with a clear message, because there is no text inside them. Get the digital PDF from the bank, or run OCR first.</p>
+  </section>
+
+  <section class="section">
+    <h2>Supported banks</h2>
+    <table class="plain">
+      <tr><th>Bank</th><th>Column shape</th><th>Status</th></tr>
+      <tr><td>Al Rajhi</td><td>Date / Description / Debit / Credit / Balance (Arabic and English)</td><td>Tested</td></tr>
+      <tr><td>Saudi National Bank (SNB)</td><td>Date / Details / Debit / Credit / Balance with wrapped descriptions</td><td>Tested</td></tr>
+      <tr><td>Emirates NBD</td><td>Date / Description / Debit Amount / Credit Amount / Balance</td><td>Tested</td></tr>
+      <tr><td>Riyad Bank · SAB · FAB · ADCB · Mashreq · QNB · CIB · NBE</td><td>Same core column names</td><td>Supported by name</td></tr>
+      <tr><td>A different layout</td><td>—</td><td>Manual column fixer</td></tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Guides</h2>
+    <div class="grid3">
+      <div class="card"><h3><a href="convert-bank-statement-to-excel.html">Converting a statement to Excel</a></h3><p class="small muted">Why PDFs break in Excel, the manual route, and what the tool does instead.</p></div>
+      <div class="card"><h3><a href="bank-reconciliation.html">Bank reconciliation</a></h3><p class="small muted">The order of steps, why balances differ, and how to prove the result.</p></div>
+      <div class="card"><h3><a href="statement-to-ledger-matching.html">Statement to ledger matching</a></h3><p class="small muted">Amount and direction first, date windows, and the cases that need a human.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="limits">
+    <h2>What works, and what doesn't</h2>
+    <p class="small muted">These limits are written before you pay, not after. If your statement is not one of the shapes below, the tool tells you — it does not guess.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Works</h3>
+        <ul class="small">
+          <li>Digital PDFs (real text) from Arabic and English banks — 7 different layouts tested on real statements.</li>
+          <li>Arabic-Indic digits (١٢٣٤) and Arabic decimal/thousands separators.</li>
+          <li>Gregorian and Hijri dates (Umm al-Qura) — Hijri is converted to Gregorian.</li>
+          <li>Excel and CSV with Arabic or English headers.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Doesn't work</h3>
+        <ul class="small">
+          <li><b>Scanned PDF (an image):</b> no OCR. Ask the bank for the digital copy.</li>
+          <li><b>More than one account in one file:</b> only the first account is read.</li>
+          <li><b>Hijri dates outside 1400–1500 AH:</b> not converted; the date is left as printed.</li>
+          <li><b>A statement with no header row:</b> columns are inferred from where the numbers sit, and can be wrong.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>FAQ</h2>
+    <h3>Is my file uploaded?</h3>
+    <p>No. The page is static and does the work in the browser. No network request carries the file.</p>
+    <h3>Do you store anything?</h3>
+    <p>No server storage and no browser storage. The file lives in the tab until you close it.</p>
+    <h3>Does it work on a phone?</h3>
+    <p>Yes. Large statements are easier on a desktop, but upload, conversion and download work on a phone.</p>
+    <h3>Does it handle Arabic statements?</h3>
+    <p>Yes, including statements with Arabic and English headers on the same row and Arabic-Indic digits.</p>
+  </section>
+  <section class="section" id="local">
+    <h2>Want the same tool on your own machine?</h2>
+    <p>The local edition is <b>exactly the same Kashf tool</b> — same column reading, same unified layout (date / description / debit / credit / balance), same balance check and ledger matching. The only difference is that it is a ZIP that runs on your machine, offline and with no account. <b>$19, one time</b> — no subscription, no renewal.</p>
+    <p><a class="btn" href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener">Local edition — $19</a></p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Kashf — statement conversion for Arabic bank accounts.</span>
+    <span>Files are processed in your browser only.</span>
+    <span><a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener">Local edition — $19</a></span>
+  </div>
+</footer>
+<div id="kashf-buy" style="position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#0d6f63;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:system-ui,Tahoma,Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.18)">
+  <span style="font-weight:700">Want the tool running on your own machine, offline?</span>
+  <a href="https://sardstudio.gumroad.com/l/kashf-local" style="background:#ffd166;color:#12332d;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:800">Local edition — $19</a>
+  <a href="app.html" style="color:#fff;text-decoration:underline">Try the free demo</a>
+</div>
+<style>body{padding-bottom:84px}</style>
+</body>
+</html>

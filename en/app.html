@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashf — turn a bank statement into a clean Excel table</title>
+<meta name="description" content="أداة مجانية تحوّل كشف الحساب البنكي (PDF أو Excel) إلى جدول إكسل موحّد الأعمدة، وتطابقه مع دفتر الحركات. الملف بيتعالج جوه المتصفح ولا يترفع على أي سيرفر.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="app.html">
+<link rel="alternate" hreflang="ar" href="app.html">
+<link rel="alternate" hreflang="en" href="app.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="كشف — من كشف البنك إلى إكسل في دقيقة">
+<meta property="og:description" content="تحويل كشف الحساب إلى جدول موحّد + مطابقة مع الدفتر. كله داخل المتصفح.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d6f63'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%83%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../vendor/xlsx.full.min.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">ك</span><span data-i18n="brand">كشف</span></a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+      <a href="app.html" data-i18n="nav.tool">الأداة</a>
+      <a href="convert-bank-statement-to-excel.html" data-i18n="nav.articles">المقالات</a>
+      <button class="btn-lang" id="langBtn" type="button">العربية</button>
+      <a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener" data-i18n="nav.buy" style="font-weight:700">Local edition — $19</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:.4rem">
+    <h1 data-i18n="app.h1">حوّل كشف الحساب إلى جدول إكسل نضيف</h1>
+    <p class="lead" data-i18n="app.sub">اسحب كشف الحساب (PDF رقمي أو Excel/CSV). الأداة تقرأ الأعمدة، توحّدها، وتطلع لك ملف إكسل جاهز — وممكن تطابقه مع دفتر الحركات في نفس الصفحة.</p>
+    <div class="badges">
+      <span class="badge" data-i18n="badge.local">الملف ما بيترفعش على أي سيرفر</span>
+      <span class="badge grey" data-i18n="badge.banks">الراجحي · الأهلي السعودي · الإمارات دبي الوطني</span>
+      <span class="badge grey" data-i18n="badge.free">مجاني</span>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:.8rem">
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="upload">
+      <div class="big" data-i18n="drop.title">اسحب الملف هنا أو اضغط للاختيار</div>
+      <div class="hint" data-i18n="drop.hint">PDF رقمي (مش صورة ممسوحة) · XLSX · XLS · CSV — حتى 20 ميجا</div>
+      <input type="file" id="fileInput" accept=".pdf,.xlsx,.xls,.csv,application/pdf,text/csv">
+      <a href="app.html#" class="demo-link" id="demoBtn" data-i18n="drop.demo">مش معاك كشف دلوقتي؟ جرّب على كشف تجريبي</a>
+    </div>
+    <details class="card small" id="limitsBox" style="margin-top:.9rem">
+      <summary data-i18n="lim.title">إيه اللي بيشتغل وإيه اللي لأ</summary>
+      <ul style="margin:.5rem 0 0;padding-inline-start:1.1rem">
+        <li data-i18n="lim.ok">بيشتغل: PDF رقمي، أرقام هندية (١٢٣٤)، تواريخ هجرية (أم القرى)، وإكسل أو CSV.</li>
+        <li data-i18n="lim.no1">ممسوح (صورة): مفيش قراءة صور — اطلب نسخة رقمية من البنك.</li>
+        <li data-i18n="lim.no2">أكتر من حساب في ملف واحد: بيقرا الحساب الأول بس.</li>
+        <li data-i18n="lim.no3">تاريخ هجري بره ١٤٠٠–١٥٠٠ هـ: مش بيتحول.</li>
+        <li data-i18n="lim.no4">كشف من غير صف عناوين: الأعمدة بتتخمّن وممكن تغلط.</li>
+      </ul>
+    </details>
+    <div class="notice warn" id="pwBox" hidden>
+      <strong data-i18n="pw.title">الكشف محمي بكلمة سر</strong>
+      <p class="small" style="margin:.3rem 0 .5rem" data-i18n="pw.hint">اكتب كلمة سر الملف هنا. بتتفك جوه متصفحك ومش بتتبعت لأي مكان.</p>
+      <div class="field"><input type="password" id="pwInput" autocomplete="off" placeholder="••••••" aria-label="password"><button class="btn small" id="pwBtn" type="button" data-i18n="pw.open">افتح الملف</button></div>
+      <div id="pwErr" class="small" style="color:#a3271f"></div>
+    </div>
+    <div class="status" id="status"><div id="statusText" class="small muted"></div><div class="bar" style="margin-top:.4rem"><i id="statusBar" style="width:8%"></i></div></div>
+
+    <div id="warnings"></div>
+
+    <div id="result" hidden>
+      <div class="cards" id="cards"></div>
+      <div class="actions" id="exports">
+        <button class="btn" id="btnXlsx" type="button" data-i18n="btn.xlsx">تنزيل Excel</button>
+        <button class="btn ghost" id="btnCsv" type="button" data-i18n="btn.csv">تنزيل CSV</button>
+        <button class="btn ghost" id="btnReset" type="button" data-i18n="btn.reset">ملف تاني</button>
+        <a class="btn" id="btnBuy" href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener" data-i18n="buy.btn" style="background:#b98215">Local edition — $19</a>
+      </div>
+
+      <div class="card" id="buyCta" style="margin-top:1rem;border-color:#e6d3a3;background:#fffaf0">
+        <h3 style="margin-top:0" data-i18n="buy.cta.title">Need the tool on your own machine, offline?</h3>
+        <p class="small muted" data-i18n="buy.cta.body">The local edition of Kashf is a ZIP that runs on your machine with no internet and no account — same tool, $19 one time.</p>
+        <p style="margin:0"><a class="btn" href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener" data-i18n="buy.cta.link" style="background:#b98215">Local edition — $19</a></p>
+      </div>
+
+      <details id="mapperBox">
+        <summary data-i18n="map.title">تصحيح الأعمدة لو البنك مختلف</summary>
+        <p class="small muted" data-i18n="map.hint">الأداة عرفت الأعمدة تلقائيًا. لو حاجة غلط، غيّر نوع العمود هنا والجدول يتحدّث فورًا.</p>
+        <div class="map-grid" id="mapGrid"></div>
+      </details>
+
+      <div class="table-wrap" style="margin-top:1rem">
+        <table class="data" id="rowsTable">
+          <thead><tr>
+            <th data-i18n="th.date">التاريخ</th>
+            <th data-i18n="th.desc">البيان</th>
+            <th data-i18n="th.debit">مدين</th>
+            <th data-i18n="th.credit">دائن</th>
+            <th data-i18n="th.balance">الرصيد</th>
+          </tr></thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="pager"></div>
+    </div>
+
+    <div class="card" id="reconBox" hidden style="margin-top:1.2rem">
+      <h2 style="margin-top:0" data-i18n="rec.title">المطابقة مع دفتر الحركات</h2>
+      <p class="small muted" data-i18n="rec.sub">ارفع ملف الدفتر (Excel أو CSV) بأعمدة: التاريخ، البيان، المبلغ (أو مدين/دائن). الأداة تطابق بالمبلغ والتاريخ وتوريك اللي مش مطابق في الاتجاهين.</p>
+      <div class="field">
+        <input type="file" id="ledgerInput" accept=".xlsx,.xls,.csv">
+      </div>
+      <div class="field">
+        <label for="winDays" data-i18n="rec.window">سماح فرق التاريخ (أيام)</label>
+        <input type="number" id="winDays" value="3" min="0" max="30" style="width:5rem">
+        <label style="display:flex;gap:.35rem;align-items:center">
+          <input type="checkbox" id="amountOnly">
+          <span data-i18n="rec.amountOnly">طابِق بالمبلغ بس لو التاريخ مختلف</span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnRecon" type="button" disabled data-i18n="rec.run">شغّل المطابقة</button>
+      </div>
+      <div id="reconOut"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="how.1t">١. الملف بيتقرأ عندك</h3><p class="small muted" data-i18n="how.1b">كل الحساب بيحصل جوه المتصفح. مفيش رفع، مفيش سيرفر، مفيش تخزين.</p></div>
+      <div class="card"><h3 data-i18n="how.2t">٢. الأعمدة بتتوحّد</h3><p class="small muted" data-i18n="how.2b">التاريخ، البيان، مدين، دائن، الرصيد — بأسماء عربية أو إنجليزية.</p></div>
+      <div class="card"><h3 data-i18n="how.3t">٣. تطلع بإكسل نضيف</h3><p class="small muted" data-i18n="how.3b">ملف واحد فيه الكشف + نتيجة المطابقة، جاهز للشغل.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span data-i18n="foot.right">كشف — أداة تحويل كشوف الحسابات العربية.</span>
+    <span data-i18n="foot.privacy">الملفات بتتعالج داخل متصفحك فقط.</span>
+    <span data-i18n="buy.foot"><a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener">Local edition — $19</a></span>
+  </div>
+</footer>
+
+<script src="../vendor/pdf.min.js"></script>
+<script>if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = '../vendor/pdf.worker.min.js';</script>
+<script src="../assets/kashf-parse.js"></script>
+<script src="../assets/kashf-statement.js"></script>
+<script src="../assets/kashf-app.js"></script>
+<div id="kashf-buy" style="position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#0d6f63;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:system-ui,Tahoma,Arial,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.18)">
+  <span style="font-weight:700" data-i18n="bar.title">Want it on your own machine, offline?</span>
+  <a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener" data-i18n="buy.btn" style="background:#ffd166;color:#12332d;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:800">Local edition — $19</a>
+</div>
+<style>body{padding-bottom:84px}</style>
+</body>
+</html>
