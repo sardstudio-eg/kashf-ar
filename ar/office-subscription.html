@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اشتراك شهري لمكتب المحاسبة — أسعار شهرية | كشف</title>
+<meta name="description" content="اشتراك شهري لمكاتب المحاسبة في تحويل كشوف البنوك العربية إلى إكسل مفحوص: ٢٥ أو ٥٠ أو ٨٠ كشف في الشهر، من ٧٥٠ ج.م في مصر و١٬٥٠٠ ر.س/د.إ في الخليج. أول كشف مجانًا.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sardstudio-eg.github.io/kashf-ar/ar/office-subscription.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d6f63'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%83%3C/text%3E%3C/svg%3E">
+<style>
+/* كشف / Kashf — shared styles */
+:root {
+  --ink: #10201f;
+  --ink-2: #3c5250;
+  --muted: #6b807e;
+  --line: #d8e3e1;
+  --bg: #f6f9f8;
+  --card: #ffffff;
+  --accent: #0d6f63;
+  --accent-2: #0a5a50;
+  --accent-soft: #e6f2f0;
+  --warn: #9a5b00;
+  --warn-bg: #fdf3e3;
+  --bad: #a3271f;
+  --bad-bg: #fdeceb;
+  --ok: #1d6b3f;
+  --ok-bg: #e8f5ec;
+  --radius: 14px;
+  --mono: ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  font-size: 16px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.3; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.6rem, 4.4vw, 2.4rem); }
+h2 { font-size: clamp(1.2rem, 3vw, 1.55rem); margin-top: 1.6em; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 1em; }
+ul, ol { padding-inline-start: 1.3em; }
+.wrap { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+
+/* header */
+.site-head {
+  background: var(--card); border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+.site-head .wrap { display: flex; align-items: center; gap: 1rem; min-height: 60px; flex-wrap: wrap; }
+.brand { font-weight: 800; font-size: 1.2rem; color: var(--ink); display: flex; align-items: center; gap: .5rem; }
+.brand:hover { text-decoration: none; }
+.brand .mark {
+  width: 30px; height: 30px; border-radius: 9px; background: var(--accent);
+  color: #fff; display: grid; place-items: center; font-size: .95rem; font-weight: 800;
+}
+.nav { display: flex; gap: 1rem; margin-inline-start: auto; font-size: .93rem; flex-wrap: wrap; align-items: center; }
+.nav a { color: var(--ink-2); }
+.btn-lang {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  border-radius: 999px; padding: .3rem .8rem; font: inherit; font-size: .85rem; cursor: pointer;
+}
+.btn-lang:hover { border-color: var(--accent); color: var(--accent); }
+
+/* hero */
+.hero { padding: 2.2rem 0 1.2rem; }
+.hero p.lead { font-size: 1.08rem; color: var(--ink-2); max-width: 46rem; }
+.badges { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 0; }
+.badge {
+  font-size: .82rem; background: var(--accent-soft); color: var(--accent-2);
+  border-radius: 999px; padding: .3rem .75rem; font-weight: 600;
+}
+.badge.grey { background: #eef1f1; color: var(--ink-2); }
+
+/* cards & sections */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.card + .card { margin-top: 1rem; }
+.grid3 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.section { padding: 1.6rem 0; }
+.muted { color: var(--muted); }
+.small { font-size: .87rem; }
+.center { text-align: center; }
+
+/* dropzone */
+.drop {
+  border: 2px dashed var(--line); border-radius: var(--radius); background: var(--card);
+  padding: 2rem 1.2rem; text-align: center; transition: .15s; cursor: pointer;
+}
+.drop.hot { border-color: var(--accent); background: var(--accent-soft); }
+.drop .big { font-size: 1.1rem; font-weight: 700; margin-bottom: .3rem; }
+.drop .hint { color: var(--muted); font-size: .9rem; }
+.drop input[type=file] { display: none; }
+.demo-link { display: inline-block; margin-top: .8rem; font-size: .9rem; }
+
+/* status */
+.status { margin-top: 1rem; display: none; }
+.status.on { display: block; }
+.status .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.status .bar > i { display: block; height: 100%; width: 30%; background: var(--accent); border-radius: 999px; transition: width .2s; }
+
+/* summary cards */
+.cards { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 1rem; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .85rem; }
+.stat .k { font-size: .78rem; color: var(--muted); }
+.stat .v { font-size: 1.12rem; font-weight: 700; font-family: var(--mono); letter-spacing: -.02em; }
+.stat .v.text { font-family: inherit; font-size: 1rem; letter-spacing: 0; line-height: 1.35; }
+.stat.good { border-color: #bfe0c9; background: var(--ok-bg); }
+.stat.bad { border-color: #ecc6c2; background: var(--bad-bg); }
+
+/* notices */
+.notice { border-radius: 12px; padding: .8rem 1rem; margin: .6rem 0; font-size: .92rem; border: 1px solid; }
+.notice.warn { background: var(--warn-bg); border-color: #eed7ae; color: #6b4400; }
+.notice.bad { background: var(--bad-bg); border-color: #ecc6c2; color: #7d201a; }
+.notice.ok { background: var(--ok-bg); border-color: #bfe0c9; color: #14512e; }
+.notice.info { background: var(--accent-soft); border-color: #c9e3df; color: #0a5a50; }
+.notice strong { font-weight: 700; }
+.notice ul { margin: .4rem 0 0; }
+
+/* table */
+.table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); max-height: 60vh; }
+table.data { width: 100%; border-collapse: collapse; font-size: .88rem; }
+table.data th, table.data td { padding: .5rem .6rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+table.data thead th { position: sticky; top: 0; background: #eef4f3; font-weight: 700; white-space: nowrap; z-index: 1; }
+table.data td.num { font-family: var(--mono); white-space: nowrap; direction: ltr; text-align: end; }
+table.data td.desc { min-width: 14rem; }
+table.data tr:hover td { background: #fafcfc; }
+table.data td.d { white-space: nowrap; font-family: var(--mono); direction: ltr; }
+.pager { display: flex; gap: .5rem; align-items: center; justify-content: center; margin-top: .7rem; font-size: .9rem; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: .45rem; justify-content: center;
+  background: var(--accent); color: #fff; border: 0; border-radius: 10px;
+  padding: .65rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: var(--accent-2); text-decoration: none; }
+.btn.ghost { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
+.btn.ghost:hover { background: var(--accent-soft); }
+.btn.small { padding: .4rem .7rem; font-size: .85rem; }
+.btn:disabled { opacity: .5; cursor: default; }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0; }
+
+/* form bits */
+.field { margin: .6rem 0; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .9rem; }
+.field select, .field input[type=number], .field input[type=file] {
+  font: inherit; font-size: .9rem; padding: .4rem .5rem; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--card); color: var(--ink);
+}
+.field select { min-width: 9rem; }
+details > summary { cursor: pointer; font-weight: 600; padding: .3rem 0; }
+.map-grid { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: .6rem; }
+.map-item { border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; font-size: .85rem; background: #fbfdfd; }
+.map-item .sample { font-family: var(--mono); color: var(--muted); font-size: .78rem; display: block; margin-top: .2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
+
+/* footer */
+.site-foot { border-top: 1px solid var(--line); margin-top: 2rem; padding: 1.4rem 0; color: var(--muted); font-size: .87rem; background: var(--card); }
+.site-foot .wrap { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; }
+
+/* article pages */
+.article { max-width: 46rem; margin-inline: auto; padding: 1.6rem 0 2rem; }
+.article h1 { margin-bottom: .3rem; }
+.article .meta { color: var(--muted); font-size: .87rem; margin-bottom: 1.4rem; }
+.article h2 { margin-top: 1.8rem; }
+.article ul li, .article ol li { margin-bottom: .4rem; }
+.cta-box { background: var(--accent-soft); border: 1px solid #c9e3df; border-radius: var(--radius); padding: 1.1rem 1.2rem; margin: 1.6rem 0; }
+.cta-box p:last-child { margin-bottom: 0; }
+.kbd { font-family: var(--mono); background: #eef4f3; border: 1px solid var(--line); border-radius: 6px; padding: 0 .3rem; font-size: .85em; }
+table.plain { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 1rem 0; }
+table.plain th, table.plain td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: start; }
+table.plain th { background: #eef4f3; }
+
+@media (max-width: 560px) {
+  .nav { gap: .7rem; font-size: .85rem; }
+  .drop { padding: 1.4rem .8rem; }
+  table.data { font-size: .82rem; }
+  table.data td.desc { min-width: 10rem; }
+}
+
+/* landing pages: screenshots, related links, invoice tool */
+.crumbs { margin: 0 0 .3rem; }
+.crumbs a { color: var(--muted); }
+.shot { margin: 1.5rem 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.shot figcaption { font-size: .87rem; color: var(--ink-2); margin-top: .5rem; }
+.related { margin-top: 2.2rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+.related h2 { margin-top: 0; font-size: 1.15rem; }
+.related ul { padding-inline-start: 1.2rem; }
+.related li { margin-bottom: .55rem; }
+.tool textarea {
+  width: 100%; font: inherit; font-size: .92rem; padding: .6rem .7rem;
+  border: 1px solid var(--line); border-radius: 10px; background: #fbfdfd;
+  color: var(--ink); resize: vertical; line-height: 1.7;
+}
+.grid2 { display: grid; gap: .1rem 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.tool .field { margin: .35rem 0; }
+.tool .field input[type=text] {
+  flex: 1 1 8rem; min-width: 8rem; font: inherit; font-size: .9rem;
+  padding: .4rem .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink);
+}
+.tool .field label { color: var(--ink-2); font-size: .85rem; }
+table.data tfoot th { padding: .5rem .6rem; border-top: 2px solid var(--line); background: #eef4f3; text-align: start; }
+table.data th.num, table.data td.num { text-align: end; }
+
+/* قوائم روابط مباشرة جوه .related (صفحة فهرس /ar/) */
+.related > a { display: block; margin: .35rem 0; }
+
+.tiers{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:1.2rem 0}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.1rem .9rem;display:flex;flex-direction:column;gap:.35rem}
+.tier.hot{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tier .name{font-weight:700;font-size:1.05rem}
+.tier .qty{color:var(--muted);font-size:.88rem}
+.tier .price{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:.2rem 0 0}
+.tier .price span{font-size:.85rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.tier .per{font-size:.85rem;color:var(--ink-2)}
+.tier ul{padding-inline-start:1.1rem;margin:.5rem 0 0;font-size:.9rem}
+.tier li{margin-bottom:.3rem}
+.tier .tag{font-size:.75rem;background:var(--accent);color:#fff;border-radius:999px;padding:.15rem .55rem;align-self:flex-start;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px}
+th,td{border-bottom:1px solid rgba(13,111,99,.22);padding:9px 6px;text-align:right;font-size:.95em}
+thead th{border-bottom:2px solid rgba(13,111,99,.45);font-weight:700}
+.save{color:var(--ok);font-weight:700;white-space:nowrap}
+@media(max-width:560px){.tier .price{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">ك</span><span>كشف</span></a>
+    <nav class="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../app.html">الأداة</a>
+      <a href="index.html">الأدلة</a>
+      <a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener" style="font-weight:700">النسخة المحلية — 19 دولار</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article">
+  <h1>اشتراك شهري لمكتب المحاسبة: كشوف عملائك تتحوّل إكسل مفحوص بسعر ثابت</h1>
+  <p class="meta small muted">خدمة للمكاتب · ديسمبر ٢٠٢٦ · شرائح الاشتراك</p>
+
+  <p>كل شهر نفس الحكاية: كشوف عملاء المكتب بتوصل على فترات، والموظف بيقعد يظبط الأعمدة والأرقام الهندية والمبالغ المقسومة على سطرين. الاشتراك بيحوّل الحكاية دي لبند ثابت في أول الشهر: عدد كشوف متفق عليه، تسليم في نفس اليوم، وفحص مجاميع قبل ما الملف يوصل. من غير ما تحسب كل كشف لوحده، ومن غير مفاجآت في آخر الشهر.</p>
+
+  <div class="tiers">
+    <div class="tier">
+      <span class="name">مكتب صغير</span>
+      <span class="qty">حتى ٢٥ كشف في الشهر</span>
+      <div class="price">٧٥٠ <span>ج.م / شهر</span></div>
+      <div class="per">٣٠ ج.م للكشف · توفير ٣٣٪ عن سعر الكشف المفرد</div>
+      <ul>
+        <li>تحويل إكسل بأعمدة موحّدة</li>
+        <li>فحص مجاميع ورصيد</li>
+        <li>قائمة السطور غير المقروءة</li>
+        <li>تسليم خلال ٢٤ ساعة</li>
+      </ul>
+    </div>
+    <div class="tier hot">
+      <span class="tag">الأنسب للمكاتب</span>
+      <span class="name">مكتب متوسط</span>
+      <span class="qty">حتى ٥٠ كشف في الشهر</span>
+      <div class="price">١٬٣٥٠ <span>ج.م / شهر</span></div>
+      <div class="per">٢٧ ج.م للكشف · توفير ٤٠٪ عن سعر الكشف المفرد</div>
+      <ul>
+        <li>كل اللي في الشريحة الصغيرة</li>
+        <li>مطابقة مع دفتر الحركات</li>
+        <li>أولوية: لحد ١٠ كشوف في اليوم نفسه</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <span class="name">مكتب كبير</span>
+      <span class="qty">حتى ٨٠ كشف في الشهر</span>
+      <div class="price">١٬٩٠٠ <span>ج.م / شهر</span></div>
+      <div class="per">٢٣٫٧٥ ج.م للكشف · توفير ٤٧٪ عن سعر الكشف المفرد</div>
+      <ul>
+        <li>كل اللي في الشريحة المتوسطة</li>
+        <li>أولوية أولى: أي عدد في اليوم نفسه لو وصل قبل ١٢ الضهر</li>
+        <li>ملخص شهري: عدد الكشوف والبنوك والفروقات اللي ظهرت</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted">الأرقام دي بالجنيه المصري. شرائح الخليج بنفس التقسيمة بالريال السعودي أو الدرهم الإماراتي تحت.</p>
+
+  <h2>الشرائح بالجنيه المصري</h2>
+  <table>
+    <thead><tr><th>الشريحة</th><th>الكشوف في الشهر</th><th>السعر الشهري</th><th>سعر الكشف</th><th>التوفير</th></tr></thead>
+    <tbody>
+      <tr><td>مكتب صغير</td><td>حتى ٢٥</td><td>٧٥٠ ج.م</td><td>٣٠ ج.م</td><td class="save">٣٣٪</td></tr>
+      <tr><td>مكتب متوسط</td><td>حتى ٥٠</td><td>١٬٣٥٠ ج.م</td><td>٢٧ ج.م</td><td class="save">٤٠٪</td></tr>
+      <tr><td>مكتب كبير</td><td>حتى ٨٠</td><td>١٬٩٠٠ ج.م</td><td>٢٣٫٧٥ ج.م</td><td class="save">٤٧٪</td></tr>
+      <tr><td>كشف زيادة عن الحد</td><td>—</td><td>٤٥ ج.م للكشف</td><td>٤٥ ج.م</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h2>الشرائح في الخليج (ريال سعودي / درهم إماراتي)</h2>
+  <table>
+    <thead><tr><th>الشريحة</th><th>الكشوف في الشهر</th><th>السعر الشهري</th><th>سعر الكشف</th><th>التوفير</th></tr></thead>
+    <tbody>
+      <tr><td>مكتب صغير</td><td>حتى ٢٥</td><td>١٬٥٠٠</td><td>٦٠</td><td class="save">٣٣٪</td></tr>
+      <tr><td>مكتب متوسط</td><td>حتى ٥٠</td><td>٢٬٧٠٠</td><td>٥٤</td><td class="save">٤٠٪</td></tr>
+      <tr><td>مكتب كبير</td><td>حتى ٨٠</td><td>٣٬٨٠٠</td><td>٤٧٫٥</td><td class="save">٤٧٪</td></tr>
+      <tr><td>كشف زيادة عن الحد</td><td>—</td><td>٩٠ للكشف</td><td>٩٠</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h2>ليه الشرائح بالشكل ده</h2>
+  <ul>
+    <li>سعر الكشف من غير اشتراك ٤٥ ج.م (٩٠ في الخليج) هو السقف. أي شريحة لازم تبقى أرخص منه للكشف، وإلا مفيش سبب إن المكتب يشترك.</li>
+    <li><strong>٢٥ كشف بـ٧٥٠:</strong> مدخل رخيص لمكتب صغير أو مكتب لسه بيجرّب، وسعر الكشف فيه ٣٠ ج.م.</li>
+    <li><strong>٥٠ كشف بـ١٬٣٥٠:</strong> الفرق بين ٧٥٠ و١٬٩٠٠ أكتر من الضعف، والمكتب اللي عنده ٤٠ كشف كان هيدفع ٧٥٠ + ١٥ × ٤٥ = ١٬٤٢٥. الشريحة دي بتنزّل عليه السعر شوية، وبتقفل الشهر ليك أنت.</li>
+    <li><strong>٨٠ كشف بـ١٬٩٠٠:</strong> أرخص سعر للكشف بنقدمه (٢٣٫٧٥)، مقابل إن المكتب بيدفع مقدماً وبيضمن أولوية.</li>
+    <li>الكشف الزيادة بسعر ٤٥ (٩٠ في الخليج) عشان السعر المفرد يفضل هو المرجع، وميبقاش الاشتراك أرخص للكشف اللي بره الحد.</li>
+  </ul>
+
+  <h2>الوقت والأولوية</h2>
+  <table>
+    <thead><tr><th>الشريحة</th><th>التسليم</th></tr></thead>
+    <tbody>
+      <tr><td>مكتب صغير</td><td>خلال ٢٤ ساعة، ولحد ٥ كشوف في اليوم نفسه</td></tr>
+      <tr><td>مكتب متوسط</td><td>لحد ١٠ كشوف في اليوم نفسه، والباقي خلال ٢٤ ساعة</td></tr>
+      <tr><td>مكتب كبير</td><td>أي عدد في اليوم نفسه لو وصل قبل ١٢ الضهر، وغير كده تاني يوم</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">أكتر من ٢٠ كشف مرة واحدة: بنتفق على جدول تسليم قبل ما نبدأ.</p>
+
+  <div class="cta-box">
+    <h2>جرّب كشف واحد مجانًا</h2>
+    <p>ابعت كشف واحد من كشوف عملائك (امسح اسم العميل لو حابب) وأرجّعلك الإكسل وفحص المجاميع في نفس اليوم. لو عجبك، اختار شريحة وابدأ من أول الشهر اللي بعده. لو مش عاجبك، مفيش أي التزام.</p>
+    <p><a class="btn" href="mailto:sardstudio59@gmail.com?subject=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D9%83%D8%B4%D9%81%20%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7&amp;body=%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%3A%20%0A%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%20%0A%D8%A7%D9%84%D8%A8%D9%86%D9%83%3A%20%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D9%83%D8%B4%D9%88%D9%81%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%3A%20">ابعت كشف للتجربة</a></p>
+    <p class="small">وصلتك رسالة العينة على إيميل المكتب؟ ابعت الكشف على نفس الإيميل واذكر اسم المكتب، وأنا أرد عليك بنفس الرسالة.</p>
+  </div>
+
+  <h2>شروط الاشتراك</h2>
+  <ul>
+    <li>الاشتراك شهري، من غير عقد، وتقدر تلغي في أي وقت قبل بداية الشهر الجديد.</li>
+    <li>الدفع في أول الشهر بتحويل بنكي أو إنستاباي، والفاتورة بتوصل مع أول دفعة. الكشوف الزيادة بتتحسب في آخر الشهر.</li>
+    <li>الكشوف اللي متستخدمتش بتترحّل شهر واحد بس.</li>
+    <li>الترقية بين الشرائح بتتم في أي وقت، والفرق بيتحسب بالتناسب.</li>
+  </ul>
+
+  <h2>لو رقم مش مطابق؟</h2>
+  <ul>
+    <li>فحص المجاميع طلع بفرق، أو فيه سطر مش مقروء: بنعيد الكشف مجانًا خلال ٢٤ ساعة.</li>
+    <li>لو مش قادرين نطلّعه صح، الكشف مش بيتحسب في الشهر.</li>
+    <li>المطابقة طلعت فروقات؟ إحنا بنوريك مكانها بالظبط، والتفسير والتسجيل شغل المكتب.</li>
+  </ul>
+
+  <h2>اللي مش بنعمله</h2>
+  <p>مش مراجعة، ومش توقيع، ومش إقرار ضريبي. إحنا بنسلّم بيانات نظيفة ومفحوصة، والرأي المحاسبي والمسؤولية المهنية للمكتب.</p>
+
+  <h2>بيانات العملاء</h2>
+  <p>الملف بيتفتح على جهاز واحد، وبيتمسح بعد التسليم، ومش بيتشارك مع حد ولا بيستخدم في أي حاجة تانية.</p>
+
+  <h2>أسئلة متكررة</h2>
+  <p><strong>لازم أشترك؟</strong> لا. فيه تحويل بالكشف من غير اشتراك بـ٤٥ ج.م (٩٠ في الخليج). الاشتراك أرخص لو عندك أكتر من ٢٠ كشف في الشهر.</p>
+  <p><strong>إيه اللي يحصل لو عديت الحد؟</strong> كل كشف زيادة بيتحسب ٤٥ ج.م (٩٠ في الخليج) وبيظهر في فاتورة آخر الشهر. مش بنوقف الشغل.</p>
+  <p><strong>الاشتراك بيغطي أنهي بنوك؟</strong> أي كشف PDF رقمي، عربي أو إنجليزي أو الاتنين، من أي بنك. الكشوف الممسوحة بالاسكنر مش بتنفع.</p>
+  <p><strong>الكشوف بتوصل إزاي؟</strong> إكسل على إيميل المكتب، ومعاه صفحة الفحص وقائمة السطور غير المقروءة.</p>
+  <p><strong>أقدر أجرّب قبل ما أدفع؟</strong> أيوه، أول كشف مجاني بالكامل.</p>
+
+  <h2>الفرق بين الاشتراك والخدمة بالكشف</h2>
+  <p>نفس الشغل ونفس المخرجات. الاشتراك بيديك سعر أقل للكشف وأولوية في التسليم مقابل عدد متفق عليه كل شهر. الخدمة بالكشف مناسبة للمكتب اللي بيشوف كشفين أو تلاتة في الشهر.</p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>كشف — أداة تحويل كشوف الحسابات العربية. الملفات بتتعالج داخل متصفحك فقط.</span>
+    <span><a href="../index.html">الرئيسية</a> · <a href="index.html">الأدلة</a></span>
+    <span><a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener">النسخة المحلية — 19 دولار</a></span>
+  </div>
+</footer>
+</body>
+</html>
