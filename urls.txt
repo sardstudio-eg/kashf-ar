@@ -7,6 +7,7 @@ https://kashf.surge.sh/ar/convert-bank-statement-to-excel.html
 https://kashf.surge.sh/ar/index.html
 https://kashf.surge.sh/ar/lil-makatib.html
 https://kashf.surge.sh/ar/receipt-photo-data-extraction.html
+https://kashf.surge.sh/ar/statement-service.html
 https://kashf.surge.sh/ar/statement-to-ledger-matching.html
 https://kashf.surge.sh/en/app.html
 https://kashf.surge.sh/en/bank-reconciliation.html
