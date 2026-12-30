@@ -809,7 +809,11 @@
     rows.forEach(function (r) {
       if (r.balance == null) return;
       if (prevBal != null) {
-        var expected = round2(prevBal + (r.credit || 0) - (r.debit || 0));
+        // debit may arrive signed (some banks print withdrawals as -300.00).
+        // A negative debit already carries its direction, so add it as-is;
+        // a positive debit is a withdrawal and is subtracted.
+        var d = r.debit || 0;
+        var expected = round2(prevBal + (r.credit || 0) + (d < 0 ? d : -d));
         checked++;
         if (Math.abs(expected - r.balance) > 0.02) {
           bad++;
@@ -821,7 +825,7 @@
     res.checks.continuity = { checked: checked, bad: bad, examples: examples };
 
     if (res.opening != null && res.closing != null) {
-      var computed = round2(res.opening + credit - debit);
+      var computed = round2(res.opening + credit + (debit < 0 ? debit : -debit));
       res.checks.balanceCheck = { ok: Math.abs(computed - res.closing) <= 0.02, computed: computed, stated: res.closing };
       if (!res.checks.balanceCheck.ok) res.warnings.push({ code: 'balance_mismatch', params: { computed: computed, stated: res.closing } });
     } else {
