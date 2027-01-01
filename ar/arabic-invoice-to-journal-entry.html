@@ -23,10 +23,12 @@
 <style>
 @media (max-width: 400px) {
   .table-wrap { overflow-x: hidden; }
-  table.data { font-size: .68rem; }
-  table.data th, table.data td { padding: .18rem .22rem; }
-  table.plain { font-size: .74rem; }
-  table.plain th, table.plain td { padding: .25rem .3rem; }
+  table.data { font-size: .62rem; table-layout: fixed; width: 100%; }
+  table.data th, table.data td { padding: .14rem .16rem; white-space: normal; word-break: break-word; }
+  table.data td:nth-child(3), table.data td:nth-child(4), table.data td:nth-child(5),
+  table.data th:nth-child(3), table.data th:nth-child(4), table.data th:nth-child(5) { white-space: nowrap; }
+  table.plain { font-size: .72rem; }
+  table.plain th, table.plain td { padding: .22rem .26rem; }
 }
 </style>
 <script type="application/ld+json">
