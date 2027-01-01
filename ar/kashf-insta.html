@@ -136,21 +136,17 @@
   <h2 id="form">ابعت الكشف ودفعتك</h2>
   <p class="small muted">الملفات: كشف واحد + صورة التحويل، وإجمالي حجمهم لحد ١٠ ميجا. لو الكشف أكبر من كده، ابعته على <a href="mailto:sardstudio59@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%83%D8%B4%D9%81">sardstudio59@gmail.com</a> واكتب رقم العملية في الفورم.</p>
 
-  <form class="order" action="https://formsubmit.co/sardstudio59@gmail.com" method="POST" enctype="multipart/form-data" accept-charset="UTF-8">
-    <input type="hidden" name="_subject" value="طلب كشف جديد — دفع إنستاباي">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://sardstudio-eg.github.io/kashf-ar/ar/kashf-insta-thanks.html">
-    <input type="hidden" name="_replyto" value="email">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form class="order" id="order-form" action="https://forminit.com/f/76jvwez7ttd" method="POST" enctype="multipart/form-data" accept-charset="UTF-8">
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
     <div class="two">
       <div class="row">
         <label for="f-name">الاسم</label>
-        <input type="text" id="f-name" name="name" autocomplete="name" placeholder="اسمك">
+        <input type="text" id="f-name" name="fi-sender-fullName" autocomplete="name" placeholder="اسمك">
       </div>
       <div class="row">
         <label for="f-email">الإيميل <span class="req">*</span></label>
-        <input type="email" id="f-email" name="email" required autocomplete="email" placeholder="name@example.com">
+        <input type="email" id="f-email" name="fi-sender-email" required autocomplete="email" placeholder="name@example.com">
         <span class="hint">الملف بيتبعت على الإيميل ده.</span>
       </div>
     </div>
@@ -158,11 +154,11 @@
     <div class="two">
       <div class="row">
         <label for="f-phone">موبايل / واتساب</label>
-        <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr">
+        <input type="tel" id="f-phone" name="fi-text-phone" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr">
       </div>
       <div class="row">
         <label for="f-plan">الباقة <span class="req">*</span></label>
-        <select id="f-plan" name="plan" required>
+        <select id="f-plan" name="fi-select-plan" required>
           <option value="">اختار</option>
           <option value="كشف واحد — ٥٠ ج.م">كشف واحد — ٥٠ ج.م</option>
           <option value="اشتراك شهري — ٣٠٠ ج.م لحد ٢٠ كشف">اشتراك شهري — ٣٠٠ ج.م لحد ٢٠ كشف</option>
@@ -174,7 +170,7 @@
     <div class="two">
       <div class="row">
         <label for="f-type">نوع الكشف <span class="req">*</span></label>
-        <select id="f-type" name="statement_type" required>
+        <select id="f-type" name="fi-select-statement_type" required>
           <option value="">اختار</option>
           <option value="PDF إلكتروني من الإنترنت البنكي">PDF إلكتروني من الإنترنت البنكي</option>
           <option value="PDF إلكتروني من تطبيق البنك">PDF إلكتروني من تطبيق البنك</option>
@@ -184,33 +180,39 @@
       </div>
       <div class="row">
         <label for="f-ref">رقم عملية التحويل (إنستاباي) <span class="req">*</span></label>
-        <input type="text" id="f-ref" name="instapay_ref" required placeholder="الرقم المرجعي أو آخر ٤ أرقام من التحويل" dir="ltr">
+        <input type="text" id="f-ref" name="fi-text-instapay_ref" required placeholder="الرقم المرجعي أو آخر ٤ أرقام من التحويل" dir="ltr">
         <span class="hint">لو مش لاقيه، اكتب وقت التحويل والمبلغ.</span>
       </div>
     </div>
 
     <div class="row">
       <label for="f-file">كشف الحساب <span class="req">*</span></label>
-      <input type="file" id="f-file" name="statement_file" required accept=".pdf,.xlsx,.xls,.csv">
+      <input type="file" id="f-file" name="fi-file-statement_file" required accept=".pdf,.xlsx,.xls,.csv">
       <span class="hint">PDF أو Excel/CSV. امسح اسم العميل لو حابب — مش محتاجينه.</span>
     </div>
 
     <div class="row">
       <label for="f-proof">صورة التحويل <span class="req">*</span></label>
-      <input type="file" id="f-proof" name="transfer_proof" required accept="image/*,.pdf">
+      <input type="file" id="f-proof" name="fi-file-transfer_proof" required accept="image/*,.pdf">
       <span class="hint">سكرين شوت من تطبيق البنك فيه المبلغ والتاريخ، أو إيصال إنستاباي.</span>
     </div>
 
     <div class="row">
       <label for="f-notes">حاجة تحب تقولها؟</label>
-      <textarea id="f-notes" name="notes" rows="3" placeholder="اسم البنك، عدد الصفحات، محتاج مطابقة مع دفتر حركات؟"></textarea>
+      <textarea id="f-notes" name="fi-text-notes" rows="3" placeholder="اسم البنك، عدد الصفحات، محتاج مطابقة مع دفتر حركات؟"></textarea>
     </div>
 
     <div class="actions">
-      <button type="submit" class="btn">ابعت الطلب</button>
+      <button type="submit" class="btn" id="sendBtn">ابعت الطلب</button>
     </div>
     <p class="small muted" style="margin:.6rem 0 0">بالضغط على «ابعت الطلب» بتوافق إن الملف بيتفتح عندنا للتحويل، وبيتمسح بعد التسليم. مش بنشاركه مع حد.</p>
+    <p class="small" id="form-status" role="status" aria-live="polite" style="margin:.5rem 0 0; font-weight:600"></p>
   </form>
+
+  <div class="notice ok" id="form-ok" hidden>
+    <p style="margin:0 0 .4rem"><strong>وصلنا طلبك.</strong> الكشف وصورة التحويل وصلونا، وبنراجع التحويل ونبدأ التحويل بعد التأكيد.</p>
+    <p class="small" style="margin:0">التسليم خلال ٢٤ ساعة من تأكيد التحويل. لو محتاج تبعت حاجة كمان، ابعت على <a href="mailto:sardstudio59@gmail.com">sardstudio59@gmail.com</a>.</p>
+  </div>
 
   <h2>أسئلة متكررة</h2>
   <p><strong>الكشف بتاعي فيه بيانات عملاء.</strong> الملف بيتفتح على جهاز واحد عندنا للتحويل، وبيتمسح بعد التسليم. مش بيتشارك ومش بيتستخدم في أي حاجة تانية. امسح اسم العميل لو حابب.</p>
@@ -239,6 +241,67 @@
   </div>
 </footer>
 
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
+<script>
+(function () {
+  // Forminit form: inputs are named fi-{type}-{name}. Rules: https://forminit.com/setup.md
+  var FORM_ID = "76jvwez7ttd";
+  var FIELD_ERRORS = {
+    "sender.email": "اكتب إيميل صحيح.",
+    "sender.fullName": "اكتب الاسم بحروف عادية.",
+    "select.plan": "اختار الباقة.",
+    "select.statement_type": "اختار نوع الكشف.",
+    "text.instapay_ref": "اكتب رقم عملية التحويل.",
+    "file.statement_file": "ارفع ملف الكشف.",
+    "file.transfer_proof": "ارفع صورة التحويل."
+  };
+  function errorText(error) {
+    var field = (error && error.fieldName) || (/['"]([^'"]+)['"]/.exec((error && error.message) || "") || [])[1];
+    if (field && FIELD_ERRORS[field]) return FIELD_ERRORS[field];
+    if (error && error.error === "TOO_MANY_REQUESTS") return "استنى شوية وحاول تاني.";
+    return "حصلت مشكلة والطلب ما اتبعتش. حاول تاني، أو ابعته على sardstudio59@gmail.com.";
+  }
+  var form = document.getElementById("order-form");
+  var status = document.getElementById("form-status");
+  var ok = document.getElementById("form-ok");
+  if (!form) return;
+  var buttons = form.querySelectorAll('button[type="submit"]');
+  var sending = false;
+  var forminit;
+  form.addEventListener("submit", async function (event) {
+    if (typeof Forminit !== "function") { return; } // لو السكريبت ما اتحمّلش، الفورم بيتبعت بالطريقة العادية
+    event.preventDefault();
+    if (sending) return;
+    var fd = new FormData(form);
+    var bytes = 0;
+    fd.forEach(function (v) { if (v instanceof File) bytes += v.size; });
+    if (bytes > 10 * 1024 * 1024) {
+      status.textContent = "الملفات لازم تكون ١٠ ميجا أو أقل. لو الكشف أكبر، ابعته على sardstudio59@gmail.com.";
+      return;
+    }
+    status.textContent = "";
+    sending = true;
+    buttons.forEach(function (b) { b.disabled = true; });
+    try {
+      if (!forminit) forminit = new Forminit();
+      var res = await forminit.submit(FORM_ID, fd);
+      if (res.error || !res.data || typeof res.data.hashId !== "string") {
+        console.error("Forminit:", res.error || res.data);
+        status.textContent = errorText(res.error);
+        return;
+      }
+      form.hidden = true;
+      if (ok) { ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    } catch (err) {
+      console.error("Forminit:", err);
+      status.textContent = "حصلت مشكلة والطلب ما اتبعتش. حاول تاني، أو ابعته على sardstudio59@gmail.com.";
+    } finally {
+      sending = false;
+      buttons.forEach(function (b) { b.disabled = false; });
+    }
+  });
+})();
+</script>
 <script>
 (function () {
   var btn = document.getElementById('copyBtn');
