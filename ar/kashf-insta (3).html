@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل كشف الحساب البنكي لإكسل — ٥٠ ج.م للكشف والدفع بإنستاباي | كشف</title>
+<meta name="description" content="خدمة للمحاسبين الأفراد في مصر: كشف الحساب البنكي (PDF إلكتروني) يتحوّل إكسل بأعمدة موحّدة وفحص رصيد. ٥٠ ج.م للكشف أو ٣٠٠ ج.م شهريًا لحد ١٠ كشوف، الدفع بإنستاباي، والتسليم خلال ٢٤ ساعة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sardstudio-eg.github.io/kashf-ar/ar/kashf-insta.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d6f63'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%83%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .price-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1rem 0; }
+  .price { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.15rem; display: flex; flex-direction: column; }
+  .price.featured { border-color: var(--accent); box-shadow: 0 1px 0 var(--accent) inset; }
+  .price .amount { font-size: 1.9rem; font-weight: 800; color: var(--accent-2); letter-spacing: -.02em; line-height: 1.1; }
+  .price .amount small { font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+  .price .name { font-weight: 700; margin-bottom: .2rem; }
+  .price ul { margin: .6rem 0 0; padding-inline-start: 1.15em; font-size: .93rem; color: var(--ink-2); }
+  .price li { margin-bottom: .3rem; }
+  .pay-box { background: var(--card); border: 1px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.2rem; margin: 1rem 0; }
+  .pay-box .label { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  .pay-num { font-family: var(--mono); font-size: 1.65rem; font-weight: 700; letter-spacing: .04em; direction: ltr; text-align: right; margin: .15rem 0 .1rem; }
+  .pay-name { font-weight: 700; margin-bottom: .7rem; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 1rem 0; }
+  .steps li { position: relative; padding-inline-start: 2.4rem; margin-bottom: .9rem; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 0; top: .1rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+  form.order { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; margin: 1rem 0; }
+  form.order .row { margin-bottom: .95rem; }
+  form.order label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .3rem; }
+  form.order .hint { display: block; font-weight: 400; color: var(--muted); font-size: .82rem; margin-top: .2rem; }
+  form.order input[type=text], form.order input[type=email], form.order input[type=tel], form.order select, form.order textarea {
+    width: 100%; font: inherit; font-size: .95rem; padding: .55rem .65rem;
+    border: 1px solid var(--line); border-radius: 10px; background: #fbfdfd; color: var(--ink);
+  }
+  form.order input[type=file] { width: 100%; font: inherit; font-size: .9rem; padding: .45rem; border: 1px dashed var(--line); border-radius: 10px; background: #fbfdfd; }
+  form.order textarea { resize: vertical; line-height: 1.6; }
+  form.order .two { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .err { display: block; color: var(--bad); font-size: .85rem; margin-top: .25rem; min-height: 1px; }
+  .req { color: var(--bad); }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">ك</span><span>كشف</span></a>
+    <nav class="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../app.html">الأداة</a>
+      <a href="index.html">الأدلة</a>
+      <a href="statement-service.html">خدمة التحويل</a>
+      <a href="lil-makatib.html">للمكاتب</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article">
+  <h1>كشف حسابك البنكي يتحوّل إكسل — وادفع بإنستاباي</h1>
+  <p class="meta">خدمة للمحاسبين الأفراد في مصر · يناير ٢٠٢٧</p>
+
+  <p>ابعت كشف الحساب البنكي (PDF إلكتروني من الإنترنت البنكي أو تطبيق البنك)، وترجعلك ملف إكسل بأعمدة موحّدة — تاريخ، بيان، مدين، دائن، رصيد — ومعه صفحة فحص رصيد ومجموع مدين ودائن، وقائمة بالسطور اللي مش قادرين نقراها. مفيش حساب تفتحه، ومفيش اشتراك إجباري: تدفع بكشف أو شهري، والدفع من مصر بإنستاباي.</p>
+
+  <div class="badges">
+    <span class="badge">الدفع بإنستاباي</span>
+    <span class="badge">تسليم خلال ٢٤ ساعة</span>
+    <span class="badge">فحص رصيد قبل التسليم</span>
+    <span class="badge grey">الكشف الممسوح ليه كلام تاني — تحت</span>
+  </div>
+
+  <h2>السعر</h2>
+  <div class="price-grid">
+    <div class="price">
+      <div class="name">بالكشف</div>
+      <div class="amount">٥٠ <small>ج.م / كشف</small></div>
+      <ul>
+        <li>كشف واحد = ملف PDF واحد، حتى ٢٠ صفحة.</li>
+        <li>ملف إكسل + صفحة فحص رصيد.</li>
+        <li>تسليم خلال ٢٤ ساعة من تأكيد التحويل.</li>
+        <li>من غير التزام شهري.</li>
+      </ul>
+    </div>
+    <div class="price featured">
+      <div class="name">شهري — للمحاسب اللي بيشتغل باستمرار</div>
+      <div class="amount">٣٠٠ <small>ج.م / شهر</small></div>
+      <ul>
+        <li>لحد ١٠ كشوف في الشهر — الكشف بيطلع بـ٣٠ ج.م.</li>
+        <li>نفس التسليم: ٢٤ ساعة من تأكيد كل تحويل.</li>
+        <li>بتدفع كل شهر بإنستاباي بنفسك — مفيش خصم أوتوماتيك ولا تجديد غصب عنك.</li>
+        <li>الكشوف الزيادة عن ١٠ تتحسب بـ٥٠ ج.م للكشف.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted">الكشف الأكبر من ٢٠ صفحة، أو اللي فيه أكتر من حساب أو عملة، بنأكد سعره قبل ما تدفع أي حاجة. لو انت مكتب محاسبة وعندك عملاء كشوفهم بتيجي كل شهر، فيه <a href="lil-makatib.html">باقات للمكاتب</a> بأسعار مختلفة.</p>
+
+  <h2>إيه اللي بيوصلك</h2>
+  <ul>
+    <li><strong>ورقة «الحركات»:</strong> كل حركة بتاريخها وبيانها ومدينها ودائنها ورصيدها، والمرجع في عمود لوحده.</li>
+    <li><strong>ورقة «فحص الرصيد»:</strong> رصيد افتتاحي، مجموع مدين، مجموع دائن، الرصيد الختامي المحسوب مقابل اللي في الكشف، والفرق (لازم صفر).</li>
+    <li><strong>قائمة السطور غير المقروءة:</strong> أي سطر مش قادرين نقراه بيظهر بالاسم، مش بيتشال في السر.</li>
+    <li><strong>الملف على إيميلك</strong> اللي كتبته في الفورم، وبيتمسح من عندنا بعد التسليم.</li>
+  </ul>
+
+  <h2>إزاي تدفع بإنستاباي</h2>
+  <ol class="steps">
+    <li><strong>حوّل المبلغ</strong> من تطبيق بنكك على رقم إنستاباي اللي تحت. المبلغ: ٥٠ ج.م لكشف واحد، أو ٣٠٠ ج.م للاشتراك الشهري.</li>
+    <li><strong>صوّر شاشة التحويل</strong> أو احتفظ برقم العملية — هتحتاجه في الفورم.</li>
+    <li><strong>ارفع الكشف وصورة التحويل</strong> في الفورم اللي تحت، واكتب إيميلك.</li>
+    <li><strong>استنى تأكيدنا</strong> إن التحويل وصل، وبعدها التسليم خلال ٢٤ ساعة.</li>
+  </ol>
+
+  <div class="pay-box">
+    <div class="label">رقم إنستاباي</div>
+    <div class="pay-num" id="ipa">01553489853</div>
+    <div class="pay-name">باسم: محمد شعبان</div>
+    <div class="actions" style="margin:.4rem 0 0">
+      <button type="button" class="btn small" id="copyBtn">انسخ الرقم</button>
+      <a class="btn small ghost" href="tel:01553489853">اتصل / واتساب</a>
+    </div>
+    <p class="small muted" style="margin:.7rem 0 0">الرقم ده رقم إنستاباي. لو تطبيق بنكك بيطلب «عنوان الدفع» أو «IPA»، اكتب نفس الرقم. وابعت <strong>صورة التحويل مع الكشف</strong> في نفس الفورم — من غير الصورة مش بنعرف مين حوّل.</p>
+  </div>
+
+  <h2>حدود الخدمة — بصراحة</h2>
+  <div class="notice warn">
+    <p><strong>الكشف الإلكتروني (PDF من الإنترنت البنكي أو تطبيق البنك):</strong> ده اللي بنشتغل عليه بدقة. الأرقام الهندية (٠١٢٣) والمبالغ المقسومة على سطرين والعناوين العربي/الإنجليزي بتتقرأ، وبنراجع الرصيد سطر بسطر قبل التسليم.</p>
+    <p style="margin-bottom:0"><strong>الكشف الممسوح ضوئيًا أو صورة الموبايل:</strong> ده <strong>مش دقيق</strong> في المبالغ. الصورة مفيش نص جواها، والقراءة الآلية بتغلط في الأرقام، ومحتاجة مراجعة سطر بسطر بعين بشرية. عشان كده بنقولها من الأول: الكشف الممسوح بنعمله <strong>تحويل يدوي بسعر مختلف</strong> (بنعدّ الصفحات والسطور ونقولك السعر قبل ما تدفع)، ومش بنسلّمه على إنه قراءة آلية. لو مش عايز الشغل اليدوي، الأفضل تطلب من البنك أو من عميلك كشف PDF إلكتروني.</p>
+  </div>
+
+  <h2>التسليم والاسترداد</h2>
+  <ul>
+    <li><strong>٢٤ ساعة</strong> من تأكيد التحويل، للكشف حتى ٢٠ صفحة. الكشوف الأكبر بنقولك ميعادها قبل ما تدفع.</li>
+    <li><strong>لو الكشف مش مقروء</strong> أو طلع إنه ممسوح ومش مناسب للقراءة الآلية: بنقولك قبل ما نبدأ، وتقدر تختار التحويل اليدوي بسعره أو تسترد فلوسك.</li>
+    <li><strong>لو الأرقام طلعت غلط</strong> وفحص الرصيد طلع فرق مش قادرين نحلّه: بنرجّع المبلغ كامل بنفس طريقة الدفع (تحويل إنستاباي بالعكس).</li>
+    <li><strong>مفيش رسوم خفية:</strong> السعر اللي فوق هو اللي بتحوّله. مفيش رسوم فتح ملف ولا رسوم تسليم.</li>
+  </ul>
+
+  <h2 id="form">ابعت الكشف ودفعتك</h2>
+  <p class="small muted">الملفات: كشف واحد + صورة التحويل، وإجمالي حجمهم لحد ١٠ ميجا. لو الكشف أكبر من كده، ابعته على <a href="mailto:sardstudio59@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%83%D8%B4%D9%81">sardstudio59@gmail.com</a> واكتب رقم العملية في الفورم.</p>
+
+  <form class="order" id="order-form" action="https://forminit.com/f/76jvwez7ttd" method="POST" enctype="multipart/form-data" accept-charset="UTF-8">
+    <div style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="width:1px;height:1px;border:0;padding:0;margin:0"></div>
+
+    <div class="two">
+      <div class="row">
+        <label for="f-name">الاسم</label>
+        <input type="text" id="f-name" name="fi-text-name" autocomplete="name" placeholder="اسمك" aria-describedby="err-name">
+        <span class="err" id="err-name"></span>
+      </div>
+      <div class="row">
+        <label for="f-email">الإيميل <span class="req">*</span></label>
+        <input type="email" id="f-email" name="fi-sender-email" required autocomplete="email" placeholder="name@example.com" aria-describedby="err-email">
+        <span class="hint">الملف بيتبعت على الإيميل ده.</span>
+        <span class="err" id="err-email"></span>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="row">
+        <label for="f-phone">موبايل / واتساب</label>
+        <input type="tel" id="f-phone" name="fi-text-phone" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr">
+      </div>
+      <div class="row">
+        <label for="f-plan">الباقة <span class="req">*</span></label>
+        <select id="f-plan" name="fi-select-plan" required>
+          <option value="">اختار</option>
+          <option value="كشف واحد — ٥٠ ج.م">كشف واحد — ٥٠ ج.م</option>
+          <option value="اشتراك شهري — ٣٠٠ ج.م لحد ١٠ كشوف">اشتراك شهري — ٣٠٠ ج.م لحد ١٠ كشوف</option>
+          <option value="مش متأكد — قولولي">مش متأكد — قولولي</option>
+        </select>
+        <span class="err" id="err-plan"></span>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="row">
+        <label for="f-type">نوع الكشف <span class="req">*</span></label>
+        <select id="f-type" name="fi-select-statement_type" required>
+          <option value="">اختار</option>
+          <option value="PDF إلكتروني من الإنترنت البنكي">PDF إلكتروني من الإنترنت البنكي</option>
+          <option value="PDF إلكتروني من تطبيق البنك">PDF إلكتروني من تطبيق البنك</option>
+          <option value="Excel / CSV">Excel / CSV</option>
+          <option value="ممسوح ضوئيًا أو صورة موبايل">ممسوح ضوئيًا أو صورة موبايل</option>
+        </select>
+        <span class="err" id="err-type"></span>
+      </div>
+      <div class="row">
+        <label for="f-ref">رقم عملية التحويل (إنستاباي) <span class="req">*</span></label>
+        <input type="text" id="f-ref" name="fi-text-instapay_ref" required placeholder="الرقم المرجعي أو آخر ٤ أرقام من التحويل" dir="ltr" aria-describedby="err-ref">
+        <span class="hint">لو مش لاقيه، اكتب وقت التحويل والمبلغ.</span>
+        <span class="err" id="err-ref"></span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label for="f-file">كشف الحساب <span class="req">*</span></label>
+      <input type="file" id="f-file" name="fi-file-statement_file" required accept=".pdf,.xlsx,.xls,.csv">
+      <span class="hint">PDF أو Excel/CSV. امسح اسم العميل لو حابب — مش محتاجينه.</span>
+      <span class="err" id="err-file"></span>
+    </div>
+
+    <div class="row">
+      <label for="f-proof">صورة التحويل <span class="req">*</span></label>
+      <input type="file" id="f-proof" name="fi-file-transfer_proof" required accept="image/*,.pdf">
+      <span class="hint">سكرين شوت من تطبيق البنك فيه المبلغ والتاريخ، أو إيصال إنستاباي.</span>
+      <span class="err" id="err-proof"></span>
+    </div>
+
+    <div class="row">
+      <label for="f-notes">حاجة تحب تقولها؟</label>
+      <textarea id="f-notes" name="fi-text-notes" rows="3" placeholder="اسم البنك، عدد الصفحات، محتاج مطابقة مع دفتر حركات؟"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn" id="sendBtn">ابعت الطلب</button>
+    </div>
+    <p class="small muted" style="margin:.6rem 0 0">بالضغط على «ابعت الطلب» بتوافق إن الملف بيتفتح عندنا للتحويل، وبيتمسح بعد التسليم. مش بنشاركه مع حد.</p>
+    <p class="small" id="form-status" role="status" aria-live="polite" style="margin:.5rem 0 0; font-weight:600"></p>
+  </form>
+
+  <div class="notice ok" id="form-ok" hidden>
+    <p style="margin:0 0 .4rem"><strong>وصلنا طلبك.</strong> الكشف وصورة التحويل وصلونا، وبنراجع التحويل ونبدأ التحويل بعد التأكيد.</p>
+    <p class="small" style="margin:0">التسليم خلال ٢٤ ساعة من تأكيد التحويل. لو محتاج تبعت حاجة كمان، ابعت على <a href="mailto:sardstudio59@gmail.com">sardstudio59@gmail.com</a>.</p>
+  </div>
+
+  <h2>أسئلة متكررة</h2>
+  <p><strong>الكشف بتاعي فيه بيانات عملاء.</strong> الملف بيتفتح على جهاز واحد عندنا للتحويل، وبيتمسح بعد التسليم. مش بيتشارك ومش بيتستخدم في أي حاجة تانية. امسح اسم العميل لو حابب.</p>
+  <p><strong>الأداة المجانية على الموقع دي إيه؟</strong> على <a href="../app.html">صفحة الأداة</a> بتقدر تحوّل الكشف بنفسك في المتصفح، مجانًا وبدون رفع. الخدمة دي إحنا اللي بنعمل الشغل وبنراجع الرصيد ونسلّمك ملف جاهز.</p>
+  <p><strong>بتشتغلوا على أنهي بنوك؟</strong> أي كشف PDF إلكتروني، عربي أو إنجليزي أو الاتنين: بنك مصر، الأهلي المصري، CIB، الراجحي، الأهلي السعودي، الإمارات دبي الوطني، وبنوك تانية. الشكل اللي مش متأكدين منه بيتصلّح يدوي قبل التسليم.</p>
+  <p><strong>أقدر أدفع بكارت أو فودافون كاش؟</strong> حالياً الدفع بإنستاباي على الرقم اللي فوق. لو محتاج طريقة تانية، اكتبها في خانة الملاحظات وبنرد عليك.</p>
+  <p><strong>الاشتراك الشهري بيتجدد لوحده؟</strong> لأ. بتحوّل ٣٠٠ ج.م كل شهر بنفسك لما تحتاجه، ومفيش خصم أوتوماتيك.</p>
+  <p><strong>بتسلّموا إمتى في الاشتراك الشهري؟</strong> كل كشف بياخد نفس الميعاد: ٢٤ ساعة من تأكيد تحويله.</p>
+
+  <div class="related">
+    <h2>اقرا كمان</h2>
+    <ul>
+      <li><a href="convert-bank-statement-to-excel.html">تحويل كشف حساب بنك إلى إكسل — الخطوات والأخطاء الشائعة</a></li>
+      <li><a href="banque-misr-statement-to-excel.html">كشف بنك مصر إلى إكسل</a></li>
+      <li><a href="bank-reconciliation.html">التسوية البنكية — خطواتها والأخطاء الشائعة</a></li>
+      <li><a href="statement-service.html">خدمة التحويل والمطابقة (بالدولار، لبره مصر)</a></li>
+      <li><a href="lil-makatib.html">باقات مكاتب المحاسبة</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>كشف — تحويل كشوف الحسابات العربية إلى إكسل. الملفات بتتفتح للتحويل وبتتمسح بعد التسليم.</span>
+    <span><a href="../index.html">الرئيسية</a> · <a href="index.html">الأدلة</a> · <a href="statement-service.html">خدمة التحويل</a></span>
+  </div>
+</footer>
+
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
+<script>
+(function () {
+  // Forminit form: inputs are named fi-{type}-{name}. Rules: https://forminit.com/setup.md
+  var FORM_ID = "76jvwez7ttd";
+  var FIELD_ERRORS = {
+    "text.name": "اكتب الاسم.",
+    "sender.email": "اكتب إيميل صحيح.",
+    "select.plan": "اختار الباقة.",
+    "select.statement_type": "اختار نوع الكشف.",
+    "text.instapay_ref": "اكتب رقم عملية التحويل.",
+    "file.statement_file": "ارفع ملف الكشف.",
+    "file.transfer_proof": "ارفع صورة التحويل."
+  };
+  var FIELD_SLOTS = {
+    "text.name": "err-name",
+    "sender.email": "err-email",
+    "select.plan": "err-plan",
+    "select.statement_type": "err-type",
+    "text.instapay_ref": "err-ref",
+    "file.statement_file": "err-file",
+    "file.transfer_proof": "err-proof"
+  };
+  function clearErrors() {
+    Object.keys(FIELD_SLOTS).forEach(function (k) {
+      var el = document.getElementById(FIELD_SLOTS[k]);
+      if (el) el.textContent = "";
+    });
+    status.textContent = "";
+  }
+  function showError(field, msg) {
+    var slot = field && FIELD_SLOTS[field] ? document.getElementById(FIELD_SLOTS[field]) : null;
+    if (slot) {
+      slot.textContent = msg;
+      slot.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      status.textContent = msg;
+    }
+  }
+  function errorText(error) {
+    var field = (error && error.fieldName) || (/['"]([^'"]+)['"]/.exec((error && error.message) || "") || [])[1];
+    if (field && FIELD_ERRORS[field]) return FIELD_ERRORS[field];
+    if (error && error.error === "TOO_MANY_REQUESTS") return "استنى شوية وحاول تاني.";
+    return "حصلت مشكلة والطلب ما اتبعتش. حاول تاني، أو ابعته على sardstudio59@gmail.com.";
+  }
+  function errorField(error) {
+    return (error && error.fieldName) || (/['"]([^'"]+)['"]/.exec((error && error.message) || "") || [])[1];
+  }
+  var form = document.getElementById("order-form");
+  var status = document.getElementById("form-status");
+  var ok = document.getElementById("form-ok");
+  if (!form) return;
+  var buttons = form.querySelectorAll('button[type="submit"]');
+  var sending = false;
+  var forminit;
+  form.addEventListener("submit", async function (event) {
+    if (typeof Forminit !== "function") { return; } // لو السكريبت ما اتحمّلش، الفورم بيتبعت بالطريقة العادية
+    event.preventDefault();
+    if (sending) return;
+    clearErrors();
+    var nameEl = document.getElementById("f-name");
+    var nm = (nameEl && nameEl.value ? nameEl.value : "").replace(/[\u2018\u2019]/g, "'").trim();
+    if (nm.replace(/[^\p{L}]/gu, "").length < 2) {
+      showError("text.name", "اكتب اسمك (حرفين على الأقل).");
+      return;
+    }
+    var fd = new FormData(form);
+    var bytes = 0;
+    fd.forEach(function (v) { if (v instanceof File) bytes += v.size; });
+    if (bytes > 10 * 1024 * 1024) {
+      status.textContent = "الملفات لازم تكون ١٠ ميجا أو أقل. لو الكشف أكبر، ابعته على sardstudio59@gmail.com.";
+      return;
+    }
+    sending = true;
+    buttons.forEach(function (b) { b.disabled = true; });
+    try {
+      if (!forminit) forminit = new Forminit();
+      var res = await forminit.submit(FORM_ID, fd);
+      if (res.error || !res.data || typeof res.data.hashId !== "string") {
+        console.error("Forminit:", res.error || res.data);
+        showError(errorField(res.error), errorText(res.error));
+        return;
+      }
+      form.hidden = true;
+      if (ok) { ok.hidden = false; ok.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    } catch (err) {
+      console.error("Forminit:", err);
+      status.textContent = "حصلت مشكلة والطلب ما اتبعتش. حاول تاني، أو ابعته على sardstudio59@gmail.com.";
+    } finally {
+      sending = false;
+      buttons.forEach(function (b) { b.disabled = false; });
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var num = document.getElementById('ipa');
+  if (!btn || !num) return;
+  var text = num.textContent.trim();
+  function done() { btn.textContent = 'اتنسخ ✓'; setTimeout(function () { btn.textContent = 'انسخ الرقم'; }, 1800); }
+  function fallback() {
+    var r = document.createRange();
+    r.selectNodeContents(num);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'حدد الرقم وانسخه'; }
+    sel.removeAllRanges();
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
