@@ -246,6 +246,8 @@
     state.recon = null;
     try {
       if (name.endsWith('.pdf')) {
+        setStatus(t('status.reading'), 8);
+        await window.kashfNeedPDF();
         setStatus(t('status.reading'), 12);
         var buf = await file.arrayBuffer();
         pendingPdf = buf; pendingName = file.name;
@@ -269,6 +271,8 @@
         var text = decodeText(ab);
         state.result = S.fromSheet(null, file.name, state.opts, text);
       } else if (name.endsWith('.xlsx') || name.endsWith('.xls')) {
+        setStatus(t('status.reading'), 30);
+        await window.kashfNeedXLSX();
         setStatus(t('status.reading'), 40);
         var ab2 = await file.arrayBuffer();
         state.result = S.fromSheet(ab2, file.name, state.opts);
@@ -291,6 +295,8 @@
   async function openWithPassword() {
     var pw = $('pwInput').value;
     if (!pw || !pendingPdf) return;
+    setStatus(t('status.reading'), 25);
+    await window.kashfNeedPDF();
     setStatus(t('status.reading'), 30);
     var opts = Object.assign({}, state.opts, { password: pw });
     try {
@@ -488,7 +494,8 @@
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
   }
-  function downloadXlsx() {
+  async function downloadXlsx() {
+    try { await window.kashfNeedXLSX(); } catch (e) { showError(t('err.pdf', { msg: (e && e.message) || e })); return; }
     var data = S.toWorkbook(state.result, state.recon, state.lang);
     download(new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), fileName('xlsx'));
   }
