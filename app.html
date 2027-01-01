@@ -147,23 +147,33 @@
 
 <script>if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';</script>
 <script>
-  /* التحميل بيتأجل لأول استخدام: xlsx (~330KB) وpdf (~90KB) مش بيوصلوا مع فتح الصفحة */
+  /* التحميل بيتأجل لأول استخدام: xlsx (~950KB) وpdf (~320KB) مش بيوصلوا مع فتح الصفحة */
   window.__kashfLoad = {};
-  window.kashfLoadScript = function (src, globalName) {
-    if (window[globalName]) return Promise.resolve();
+  window.kashfLoadScript = function (src, globalName, ready) {
+    var ok = function () { var g = window[globalName]; return !!g && (!ready || ready(g)); };
+    if (ok()) return Promise.resolve();
     if (window.__kashfLoad[src]) return window.__kashfLoad[src];
+    var evalGlobal = function () {
+      return fetch(src).then(function (r) { return r.text(); }).then(function (t) {
+        (0, eval)(t);
+        if (!ok()) throw new Error('library not ready: ' + src);
+      });
+    };
     window.__kashfLoad[src] = new Promise(function (resolve, reject) {
       var el = document.createElement('script');
       el.src = src;
-      el.async = true;
-      el.onload = function () { resolve(); };
-      el.onerror = function () { delete window.__kashfLoad[src]; reject(new Error('failed to load ' + src)); };
+      el.onload = function () { if (ok()) { resolve(); return; } evalGlobal().then(resolve, reject); };
+      el.onerror = function () { evalGlobal().then(resolve, reject); };
       document.head.appendChild(el);
     });
     return window.__kashfLoad[src];
   };
-  window.kashfNeedXLSX = function () { return window.kashfLoadScript('vendor/xlsx.full.min.js', 'XLSX'); };
-  window.kashfNeedPDF = function () { return window.kashfLoadScript('vendor/pdf.min.js', 'pdfjsLib'); };
+  window.kashfNeedXLSX = function () {
+    return window.kashfLoadScript('vendor/xlsx.full.min.js?v=20270102', 'XLSX', function (X) { return typeof X.read === 'function'; });
+  };
+  window.kashfNeedPDF = function () {
+    return window.kashfLoadScript('vendor/pdf.min.js?v=20270102', 'pdfjsLib', function (P) { return typeof P.getDocument === 'function'; });
+  };
 </script>
 <script src="assets/kashf-parse.js?v=20270102"></script>
 <script src="assets/kashf-statement.js?v=20270102"></script>
