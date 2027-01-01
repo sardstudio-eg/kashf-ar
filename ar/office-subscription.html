@@ -180,6 +180,8 @@ table.plain th, table.plain td { border: 1px solid var(--line); padding: .45rem 
 table.plain th { background: #eef4f3; }
 
 @media (max-width: 560px) {
+  table th, table td { white-space: nowrap; }
+  table { font-size: .78rem; }
   .nav { gap: .7rem; font-size: .85rem; }
   .drop { padding: 1.4rem .8rem; }
   table.data { font-size: .82rem; }
@@ -240,6 +242,10 @@ thead th{border-bottom:2px solid rgba(13,111,99,.45);font-weight:700}
       <a href="../index.html">الرئيسية</a>
       <a href="../app.html">الأداة</a>
       <a href="index.html">الأدلة</a>
+      <a href="statement-service.html">خدمة التحويل</a>
+      <a href="lil-makatib.html">للمكاتب</a>
+      <a href="office-subscription.html">الاشتراك الشهري</a>
+      <a href="kashf-insta.html">الدفع بإنستاباي</a>
       <a href="https://sardstudio.gumroad.com/l/kashf-local" target="_blank" rel="noopener" style="font-weight:700">النسخة المحلية — 19 دولار</a>
     </nav>
   </div>
@@ -257,7 +263,7 @@ thead th{border-bottom:2px solid rgba(13,111,99,.45);font-weight:700}
       <span class="name">مكتب صغير</span>
       <span class="qty">حتى ٢٥ كشف في الشهر</span>
       <div class="price">٧٥٠ <span>ج.م / شهر</span></div>
-      <div class="per">٣٠ ج.م للكشف · توفير ٣٣٪ عن سعر الكشف المفرد</div>
+      <div class="per">٣٠ ج.م للكشف · توفير ٤٠٪ عن سعر الكشف المفرد</div>
       <ul>
         <li>تحويل إكسل بأعمدة موحّدة</li>
         <li>فحص مجاميع ورصيد</li>
@@ -270,7 +276,7 @@ thead th{border-bottom:2px solid rgba(13,111,99,.45);font-weight:700}
       <span class="name">مكتب متوسط</span>
       <span class="qty">حتى ٥٠ كشف في الشهر</span>
       <div class="price">١٬٣٥٠ <span>ج.م / شهر</span></div>
-      <div class="per">٢٧ ج.م للكشف · توفير ٤٠٪ عن سعر الكشف المفرد</div>
+      <div class="per">٢٧ ج.م للكشف · توفير ٤٦٪ عن سعر الكشف المفرد</div>
       <ul>
         <li>كل اللي في الشريحة الصغيرة</li>
         <li>مطابقة مع دفتر الحركات</li>
@@ -281,7 +287,7 @@ thead th{border-bottom:2px solid rgba(13,111,99,.45);font-weight:700}
       <span class="name">مكتب كبير</span>
       <span class="qty">حتى ٨٠ كشف في الشهر</span>
       <div class="price">١٬٩٠٠ <span>ج.م / شهر</span></div>
-      <div class="per">٢٣٫٧٥ ج.م للكشف · توفير ٤٧٪ عن سعر الكشف المفرد</div>
+      <div class="per">٢٣٫٧٥ ج.م للكشف · توفير ٥٢٫٥٪ عن سعر الكشف المفرد</div>
       <ul>
         <li>كل اللي في الشريحة المتوسطة</li>
         <li>أولوية أولى: أي عدد في اليوم نفسه لو وصل قبل ١٢ الضهر</li>
@@ -295,9 +301,9 @@ thead th{border-bottom:2px solid rgba(13,111,99,.45);font-weight:700}
   <table>
     <thead><tr><th>الشريحة</th><th>الكشوف في الشهر</th><th>السعر الشهري</th><th>سعر الكشف</th><th>التوفير</th></tr></thead>
     <tbody>
-      <tr><td>مكتب صغير</td><td>حتى ٢٥</td><td>٧٥٠ ج.م</td><td>٣٠ ج.م</td><td class="save">٣٣٪</td></tr>
-      <tr><td>مكتب متوسط</td><td>حتى ٥٠</td><td>١٬٣٥٠ ج.م</td><td>٢٧ ج.م</td><td class="save">٤٠٪</td></tr>
-      <tr><td>مكتب كبير</td><td>حتى ٨٠</td><td>١٬٩٠٠ ج.م</td><td>٢٣٫٧٥ ج.م</td><td class="save">٤٧٪</td></tr>
+      <tr><td>مكتب صغير</td><td>حتى ٢٥</td><td>٧٥٠ ج.م</td><td>٣٠ ج.م</td><td class="save"><bdi>٤٠٪</bdi></td></tr>
+      <tr><td>مكتب متوسط</td><td>حتى ٥٠</td><td>١٬٣٥٠ ج.م</td><td>٢٧ ج.م</td><td class="save"><bdi>٤٦٪</bdi></td></tr>
+      <tr><td>مكتب كبير</td><td>حتى ٨٠</td><td>١٬٩٠٠ ج.م</td><td>٢٣٫٧٥ ج.م</td><td class="save"><bdi>٥٢٫٥٪</bdi></td></tr>
       <tr><td>كشف زيادة عن الحد</td><td>—</td><td>٥٠ ج.م للكشف</td><td>٥٠ ج.م</td><td>—</td></tr>
     </tbody>
   </table>
@@ -306,9 +312,9 @@ thead th{border-bottom:2px solid rgba(13,111,99,.45);font-weight:700}
   <table>
     <thead><tr><th>الشريحة</th><th>الكشوف في الشهر</th><th>السعر الشهري</th><th>سعر الكشف</th><th>التوفير</th></tr></thead>
     <tbody>
-      <tr><td>مكتب صغير</td><td>حتى ٢٥</td><td>١٬٥٠٠</td><td>٦٠</td><td class="save">٣٣٪</td></tr>
-      <tr><td>مكتب متوسط</td><td>حتى ٥٠</td><td>٢٬٧٠٠</td><td>٥٤</td><td class="save">٤٠٪</td></tr>
-      <tr><td>مكتب كبير</td><td>حتى ٨٠</td><td>٣٬٨٠٠</td><td>٤٧٫٥</td><td class="save">٤٧٪</td></tr>
+      <tr><td>مكتب صغير</td><td>حتى ٢٥</td><td>١٬٥٠٠</td><td>٦٠</td><td class="save"><bdi>٣٣٪</bdi></td></tr>
+      <tr><td>مكتب متوسط</td><td>حتى ٥٠</td><td>٢٬٧٠٠</td><td>٥٤</td><td class="save"><bdi>٤٠٪</bdi></td></tr>
+      <tr><td>مكتب كبير</td><td>حتى ٨٠</td><td>٣٬٨٠٠</td><td>٤٧٫٥</td><td class="save"><bdi>٤٧٪</bdi></td></tr>
       <tr><td>كشف زيادة عن الحد</td><td>—</td><td>٩٠ للكشف</td><td>٩٠</td><td>—</td></tr>
     </tbody>
   </table>
@@ -362,7 +368,7 @@ thead th{border-bottom:2px solid rgba(13,111,99,.45);font-weight:700}
   <p>الملف بيتفتح على جهاز واحد، وبيتمسح بعد التسليم، ومش بيتشارك مع حد ولا بيستخدم في أي حاجة تانية.</p>
 
   <h2>أسئلة متكررة</h2>
-  <p><strong>لازم أشترك؟</strong> لا. فيه تحويل بالكشف من غير اشتراك بـ٥٠ ج.م (٩٠ في الخليج). الاشتراك أرخص لو عندك أكتر من ٢٠ كشف في الشهر.</p>
+  <p><strong>لازم أشترك؟</strong> لا. فيه تحويل بالكشف من غير اشتراك بـ٥٠ ج.م (٩٠ في الخليج). الاشتراك أرخص لو عندك أكتر من ١٥ كشف في الشهر.</p>
   <p><strong>إيه اللي يحصل لو عديت الحد؟</strong> كل كشف زيادة بيتحسب ٥٠ ج.م (٩٠ في الخليج) وبيظهر في فاتورة آخر الشهر. مش بنوقف الشغل.</p>
   <p><strong>الاشتراك بيغطي أنهي بنوك؟</strong> أي كشف PDF رقمي، عربي أو إنجليزي أو الاتنين، من أي بنك. الكشوف الممسوحة بالاسكنر مش بتنفع.</p>
   <p><strong>الكشوف بتوصل إزاي؟</strong> إكسل على إيميل المكتب، ومعاه صفحة الفحص وقائمة السطور غير المقروءة.</p>
