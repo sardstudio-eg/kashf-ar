@@ -36,7 +36,7 @@
   form.order input[type=file] { width: 100%; font: inherit; font-size: .9rem; padding: .45rem; border: 1px dashed var(--line); border-radius: 10px; background: #fbfdfd; }
   form.order textarea { resize: vertical; line-height: 1.6; }
   form.order .two { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .hp { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .err { display: block; color: var(--bad); font-size: .85rem; margin-top: .25rem; min-height: 1px; }
   .req { color: var(--bad); }
 </style>
 </head>
@@ -137,17 +137,19 @@
   <p class="small muted">الملفات: كشف واحد + صورة التحويل، وإجمالي حجمهم لحد ١٠ ميجا. لو الكشف أكبر من كده، ابعته على <a href="mailto:sardstudio59@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D9%83%D8%B4%D9%81">sardstudio59@gmail.com</a> واكتب رقم العملية في الفورم.</p>
 
   <form class="order" id="order-form" action="https://forminit.com/f/76jvwez7ttd" method="POST" enctype="multipart/form-data" accept-charset="UTF-8">
-    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="width:1px;height:1px;border:0;padding:0;margin:0"></div>
 
     <div class="two">
       <div class="row">
         <label for="f-name">الاسم</label>
-        <input type="text" id="f-name" name="fi-sender-fullName" autocomplete="name" placeholder="اسمك">
+        <input type="text" id="f-name" name="fi-text-name" autocomplete="name" placeholder="اسمك" aria-describedby="err-name">
+        <span class="err" id="err-name"></span>
       </div>
       <div class="row">
         <label for="f-email">الإيميل <span class="req">*</span></label>
-        <input type="email" id="f-email" name="fi-sender-email" required autocomplete="email" placeholder="name@example.com">
+        <input type="email" id="f-email" name="fi-sender-email" required autocomplete="email" placeholder="name@example.com" aria-describedby="err-email">
         <span class="hint">الملف بيتبعت على الإيميل ده.</span>
+        <span class="err" id="err-email"></span>
       </div>
     </div>
 
@@ -164,6 +166,7 @@
           <option value="اشتراك شهري — ٣٠٠ ج.م لحد ٢٠ كشف">اشتراك شهري — ٣٠٠ ج.م لحد ٢٠ كشف</option>
           <option value="مش متأكد — قولولي">مش متأكد — قولولي</option>
         </select>
+        <span class="err" id="err-plan"></span>
       </div>
     </div>
 
@@ -177,11 +180,13 @@
           <option value="Excel / CSV">Excel / CSV</option>
           <option value="ممسوح ضوئيًا أو صورة موبايل">ممسوح ضوئيًا أو صورة موبايل</option>
         </select>
+        <span class="err" id="err-type"></span>
       </div>
       <div class="row">
         <label for="f-ref">رقم عملية التحويل (إنستاباي) <span class="req">*</span></label>
-        <input type="text" id="f-ref" name="fi-text-instapay_ref" required placeholder="الرقم المرجعي أو آخر ٤ أرقام من التحويل" dir="ltr">
+        <input type="text" id="f-ref" name="fi-text-instapay_ref" required placeholder="الرقم المرجعي أو آخر ٤ أرقام من التحويل" dir="ltr" aria-describedby="err-ref">
         <span class="hint">لو مش لاقيه، اكتب وقت التحويل والمبلغ.</span>
+        <span class="err" id="err-ref"></span>
       </div>
     </div>
 
@@ -189,12 +194,14 @@
       <label for="f-file">كشف الحساب <span class="req">*</span></label>
       <input type="file" id="f-file" name="fi-file-statement_file" required accept=".pdf,.xlsx,.xls,.csv">
       <span class="hint">PDF أو Excel/CSV. امسح اسم العميل لو حابب — مش محتاجينه.</span>
+      <span class="err" id="err-file"></span>
     </div>
 
     <div class="row">
       <label for="f-proof">صورة التحويل <span class="req">*</span></label>
       <input type="file" id="f-proof" name="fi-file-transfer_proof" required accept="image/*,.pdf">
       <span class="hint">سكرين شوت من تطبيق البنك فيه المبلغ والتاريخ، أو إيصال إنستاباي.</span>
+      <span class="err" id="err-proof"></span>
     </div>
 
     <div class="row">
@@ -247,19 +254,47 @@
   // Forminit form: inputs are named fi-{type}-{name}. Rules: https://forminit.com/setup.md
   var FORM_ID = "76jvwez7ttd";
   var FIELD_ERRORS = {
+    "text.name": "اكتب الاسم.",
     "sender.email": "اكتب إيميل صحيح.",
-    "sender.fullName": "اكتب الاسم بحروف عادية.",
     "select.plan": "اختار الباقة.",
     "select.statement_type": "اختار نوع الكشف.",
     "text.instapay_ref": "اكتب رقم عملية التحويل.",
     "file.statement_file": "ارفع ملف الكشف.",
     "file.transfer_proof": "ارفع صورة التحويل."
   };
+  var FIELD_SLOTS = {
+    "text.name": "err-name",
+    "sender.email": "err-email",
+    "select.plan": "err-plan",
+    "select.statement_type": "err-type",
+    "text.instapay_ref": "err-ref",
+    "file.statement_file": "err-file",
+    "file.transfer_proof": "err-proof"
+  };
+  function clearErrors() {
+    Object.keys(FIELD_SLOTS).forEach(function (k) {
+      var el = document.getElementById(FIELD_SLOTS[k]);
+      if (el) el.textContent = "";
+    });
+    status.textContent = "";
+  }
+  function showError(field, msg) {
+    var slot = field && FIELD_SLOTS[field] ? document.getElementById(FIELD_SLOTS[field]) : null;
+    if (slot) {
+      slot.textContent = msg;
+      slot.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      status.textContent = msg;
+    }
+  }
   function errorText(error) {
     var field = (error && error.fieldName) || (/['"]([^'"]+)['"]/.exec((error && error.message) || "") || [])[1];
     if (field && FIELD_ERRORS[field]) return FIELD_ERRORS[field];
     if (error && error.error === "TOO_MANY_REQUESTS") return "استنى شوية وحاول تاني.";
     return "حصلت مشكلة والطلب ما اتبعتش. حاول تاني، أو ابعته على sardstudio59@gmail.com.";
+  }
+  function errorField(error) {
+    return (error && error.fieldName) || (/['"]([^'"]+)['"]/.exec((error && error.message) || "") || [])[1];
   }
   var form = document.getElementById("order-form");
   var status = document.getElementById("form-status");
@@ -272,6 +307,13 @@
     if (typeof Forminit !== "function") { return; } // لو السكريبت ما اتحمّلش، الفورم بيتبعت بالطريقة العادية
     event.preventDefault();
     if (sending) return;
+    clearErrors();
+    var nameEl = document.getElementById("f-name");
+    var nm = (nameEl && nameEl.value ? nameEl.value : "").replace(/[\u2018\u2019]/g, "'").trim();
+    if (nm.replace(/[^\p{L}]/gu, "").length < 2) {
+      showError("text.name", "اكتب اسمك (حرفين على الأقل).");
+      return;
+    }
     var fd = new FormData(form);
     var bytes = 0;
     fd.forEach(function (v) { if (v instanceof File) bytes += v.size; });
@@ -279,7 +321,6 @@
       status.textContent = "الملفات لازم تكون ١٠ ميجا أو أقل. لو الكشف أكبر، ابعته على sardstudio59@gmail.com.";
       return;
     }
-    status.textContent = "";
     sending = true;
     buttons.forEach(function (b) { b.disabled = true; });
     try {
@@ -287,7 +328,7 @@
       var res = await forminit.submit(FORM_ID, fd);
       if (res.error || !res.data || typeof res.data.hashId !== "string") {
         console.error("Forminit:", res.error || res.data);
-        status.textContent = errorText(res.error);
+        showError(errorField(res.error), errorText(res.error));
         return;
       }
       form.hidden = true;
