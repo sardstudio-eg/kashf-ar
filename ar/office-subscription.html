@@ -180,9 +180,9 @@ table.plain th, table.plain td { border: 1px solid var(--line); padding: .45rem 
 table.plain th { background: #eef4f3; }
 
 @media (max-width: 560px) {
-  body { overflow-x: hidden; }
-  table { font-size: .72rem; }
-  table th, table td { white-space: normal; padding: .3rem .25rem; }
+  .wrap { width: calc(100% - 1rem); }
+  table { font-size: .68rem; }
+  table th, table td { white-space: normal; padding: .25rem .2rem; word-break: break-word; }
   table td:last-child, table .save { white-space: nowrap; }
   .nav { gap: .7rem; font-size: .85rem; }
   .drop { padding: 1.4rem .8rem; }
